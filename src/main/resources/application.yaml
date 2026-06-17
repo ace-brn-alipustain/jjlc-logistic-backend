@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: JJLCLogisticBackend
+
+  profiles:
+    active: local
+  logging:
+    level:
+      root: INFO
