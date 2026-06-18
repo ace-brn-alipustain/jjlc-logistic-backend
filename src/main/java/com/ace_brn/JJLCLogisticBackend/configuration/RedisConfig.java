@@ -1,4 +1,4 @@
-package com.ace_brn.JJLCLogisticBackend.Cache;
+package com.ace_brn.JJLCLogisticBackend.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

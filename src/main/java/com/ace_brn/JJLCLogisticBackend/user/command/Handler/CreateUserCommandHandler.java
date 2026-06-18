@@ -1,5 +1,7 @@
 package com.ace_brn.JJLCLogisticBackend.user.command.Handler;
 
+import com.ace_brn.JJLCLogisticBackend.exception.ResourceDuplicateException;
+import com.ace_brn.JJLCLogisticBackend.exception.ResourceNotFoundException;
 import com.ace_brn.JJLCLogisticBackend.user.Entity.UserEntity;
 import com.ace_brn.JJLCLogisticBackend.user.Entity.UserMapper;
 import com.ace_brn.JJLCLogisticBackend.user.Repository.UserRepository;
@@ -18,19 +20,20 @@ public class CreateUserCommandHandler {
     private final UserMapper userMapper;
     private final RedisTemplate<String, Object> redisTemplate;
 
-    public CreateUserCommandHandler(UserRepository userRepository,
-                                    RedisTemplate<String,Object> redisTemplate,
+   public CreateUserCommandHandler(UserRepository userRepository,
+                                   RedisTemplate<String,Object> redisTemplate,
                                     UserMapper userMapper){
-        this.userRepository=userRepository;
-        this.redisTemplate=redisTemplate;
-        this.userMapper=userMapper;
-    }
+       this.userRepository=userRepository;
+       this.redisTemplate=redisTemplate;
+      this.userMapper=userMapper;
+  }
+
     @Transactional
     public void handle(CreateUserCommand command){
-       
+
 
         if(userRepository.existsByEmail(command.email())){
-            throw new RuntimeException("Email already have account");
+            throw new ResourceDuplicateException("Email already have an account! ");
         }
 
         UserEntity user = userMapper.toEntity(command);

@@ -1,4 +1,4 @@
-package com.ace_brn.JJLCLogisticBackend.Security;
+package com.ace_brn.JJLCLogisticBackend.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,6 +20,7 @@ public class SecurityConfiguration {
                 .csrf(csrf-> csrf.disable())
                 .authorizeHttpRequests(auth-> auth
                         .requestMatchers("/user/**").permitAll()
+                        .requestMatchers("/user/query/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults())

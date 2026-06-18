@@ -7,7 +7,7 @@ import org.springframework.cache.annotation.EnableCaching;
 @SpringBootApplication
 @EnableCaching
 
-public class JjlcLogisticBackendApplication {
+public class  JjlcLogisticBackendApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(JjlcLogisticBackendApplication.class, args);
 	}

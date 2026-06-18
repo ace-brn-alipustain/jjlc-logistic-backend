@@ -3,6 +3,7 @@ package com.ace_brn.JJLCLogisticBackend.user.command;
 import jakarta.validation.constraints.NotBlank;
 
 public record CreateUserCommand(
+
         @NotBlank(message = "Email is required.")
         String email,
 
@@ -10,7 +11,9 @@ public record CreateUserCommand(
         String firstName,
 
         @NotBlank(message = "Lastname is required.")
-        String lastName
+        String lastName,
+        String password,
+        int age
 
 ) {
 }
