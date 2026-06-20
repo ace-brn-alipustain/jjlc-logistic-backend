@@ -3,7 +3,7 @@ package com.ace_brn.JJLCLogisticBackend.user.controller;
 
 import com.ace_brn.JJLCLogisticBackend.common.ApiResponse;
 import com.ace_brn.JJLCLogisticBackend.user.command.CreateUserCommand;
-import com.ace_brn.JJLCLogisticBackend.user.command.Handler.CreateUserCommandHandler;
+import com.ace_brn.JJLCLogisticBackend.user.command.handler.CreateUserCommandHandler;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

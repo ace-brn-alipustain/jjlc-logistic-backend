@@ -1,13 +1,10 @@
-package com.ace_brn.JJLCLogisticBackend.user.command.Handler;
+package com.ace_brn.JJLCLogisticBackend.user.command.handler;
 
 import com.ace_brn.JJLCLogisticBackend.exception.ResourceDuplicateException;
-import com.ace_brn.JJLCLogisticBackend.exception.ResourceNotFoundException;
 import com.ace_brn.JJLCLogisticBackend.user.Entity.UserEntity;
 import com.ace_brn.JJLCLogisticBackend.user.Entity.UserMapper;
 import com.ace_brn.JJLCLogisticBackend.user.Repository.UserRepository;
 import com.ace_brn.JJLCLogisticBackend.user.command.CreateUserCommand;
-import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +22,7 @@ public class CreateUserCommandHandler {
                                     UserMapper userMapper){
        this.userRepository=userRepository;
        this.redisTemplate=redisTemplate;
-      this.userMapper=userMapper;
+       this.userMapper=userMapper;
   }
 
     @Transactional
